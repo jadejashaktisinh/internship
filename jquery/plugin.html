@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.js"></script>
+    <link href='https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/ui-lightness/jquery-ui.css'
+        rel='stylesheet'>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+    <script src="plugin.js"></script>
+
+</head>
+<style>
+    /* .conatiner{
+                width: 50%;
+                overflow: hidden;
+            }
+            .closer{
+                width: 100vw;
+                display: flex;
+                gap: 1.5px;
+            } */
+    .container {
+        max-width: 600px;
+        margin: auto;
+    }
+
+    .item {
+        background-color: brown;
+        height: 5rem;
+        color: white;
+        font-size: 2rem;
+        text-align: center;
+        line-height: 5rem;
+    }
+</style>
+
+<body>
+
+    <!-- <form id="form">
+        <label for="">Name</label><br>
+        <input type="text" class="in" name="name"><br>
+        <label for="">date of birth</label><br>
+        <input type="text" class="in" id="dob" name="dob"><br>
+        <label for="">email</label><br>
+        <input type="text" class="in" name="email"><br>
+        <label for="">password</label><br>
+        <input type="text" class="in" name="password"><br>
+        <input type="submit" id="submit" value="submit">
+    </form> -->
+
+
+    <button class="btn" style="margin-top: 2rem;">show</button><br>
+    <div>Lorem ipsum dolor sit amet consectetur adipisicing elit. Et eos optio vel omnis asperiores unde quo beatae quia
+        odio saepe? Dolorem veniam assumenda tempore commodi magnam quaerat, dolore ullam placeat!</div>
+    <button class="btn">show</button><br>
+    <div>Lorem ipsum dolor sit amet consectetur adipisicing elit. Et eos optio vel omnis asperiores unde quo beatae quia
+        odio saepe? Dolorem veniam assumenda tempore commodi magnam quaerat, dolore ullam placeat!</div>
+    <button class="btn">show</button><br>
+    <div>Lorem ipsum dolor sit amet consectetur adipisicing elit. Et eos optio vel omnis asperiores unde quo beatae quia
+        odio saepe? Dolorem veniam assumenda tempore commodi magnam quaerat, dolore ullam placeat!</div>
+    <button class="btn">show</button><br>
+    <div>Lorem ipsum dolor sit amet consectetur adipisicing elit. Et eos optio vel omnis asperiores unde quo beatae quia
+        odio saepe? Dolorem veniam assumenda tempore commodi magnam quaerat, dolore ullam placeat!</div>
+
+    <p id="type" style="
+  width: 10px;
+  overflow: hidden;
+  white-space: nowrap; ">
+        Lorem ipsum dolor sit amet consectetur,
+    </p>
+<!-- 
+    <div class="conatiner">
+
+        <div class="closer">
+            <div class="item">1</div>
+            <div class="item">2</div>
+            <div class="item">3</div>
+            <div class="item">4</div>
+            <div class="item">5</div>
+        </div> -->
+
+    </div>
+    <script>
+
+        $(document).ready(function () {
+
+            $("#type").type()
+            $(".btn").accordion();
+
+
+            $("#dob").datepicker()
+
+            $("#form").validate({
+                rules: {
+                    name: {
+                        required: true,
+                        minlength: 5,
+
+                    },
+                    dob: {
+                        required: true
+                    },
+                    email: {
+                        email: true,
+                        required: true
+                    },
+                    password: {
+                        minlength: 5,
+                        required: true
+                    }
+
+                },
+                submitHandler: function (form) {
+                    $.ajax({
+                        type: "GET",
+                        url: "https://jsonplaceholder.typicode.com/posts/11",
+                        data: $("#form").serialize(),
+                        success: function (response) {
+                            console.log(response);
+                            $("#submit").removeAttr("disabled")
+                        }
+                    });
+
+                }
+            })
+        })
+
+
+    </script>
+</body>
+
+</html>

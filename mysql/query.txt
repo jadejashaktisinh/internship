@@ -1,0 +1,113 @@
+CREATE TABLE :
+
+	CREATE TABLE TNM(
+		cnm dt constraint,
+		cnm dt constraint,
+		cnm dt constraint,
+		other contraint
+	)
+ALTER TABLE AND COLUMN:
+	
+	ALTER TABLE TNM ADD column dt constraint
+	ALTER TABLE TNM DROPcolumn dt constraint
+	ALTER TABLE TNM MODIFY/ALTER column dt constraint
+	ALTER TABLE TNM DROP column 
+
+DELETE AND TRUNCATE
+
+	DELETE TABLE TNM //will delete table data only
+	DROP TABLE TNM //will drop table with it schema
+	TRUNCATE TABLE TNM //will drop table data only
+
+SELECT STATEMENTS: 
+	SELECT * FROM TABLENAME;
+	SELECT COLUMN NAME,COLUMN NAME ... FROM TABLENAME
+				
+WITH WHERE  	
+	SELECT * FROM TABLENAME WHERE CONDITION AND/OR/ MORE CONDITIONS;
+
+INSERT DATA
+	INSERT INTO TNM(Cnm ...) VALUES(vaues ...) where Conditions
+UPDATE 
+	UPDATE TNM SET CNM = VALUES , CNM = VALUES , ...  where Conditions
+
+DELETE
+	DELETE FROM TNM   where Conditions
+
+CLAUSES:
+	WHERE :
+		INSERT INTO TNM(Cnm ...) VALUES(vaues ...) where id =50
+
+	DISTINCT:
+		SELECT DISTINCT * FROM TNAME // select unique records
+	FROM :
+		SELECT * FROM TNAME // userd to select table etc.
+	ORDER BY:
+		SELECT * FROM TNM WHERE CONTIONS ORDER BY COLUMNnm ORDER(ASC/DESC)
+		//select result in order as per given column name
+
+GROUP BY AND HAVING:
+	
+	GROUP BY:
+		SELECT columnname FROM TNM GROUP BY columnname
+		//group result by columnname
+	HAVING
+		SELECT cnm FROM tnm GROUP BY cnm
+		HAVING condition
+		//insted of where having is used to set conditions
+
+CONDIONS:
+	
+	AND:
+		SELECT * FROM tnm WHERE condition AND condition
+		// if both condition are true
+	
+	OR:
+		SELECT * FROM tnm WHERE condition  OR condition
+		// if any one condition are true
+
+	LIKE:
+		SELECT * FROM tnm WHERE name LIKE expresion ("a%","%a",_a)
+		// matches expesion 
+		wildcard:
+			%: matches any charectry for any times event if 0
+			_:show single character for only one time
+	NOT:
+		SELECT * FROM tnm WHERE   NOT condition  
+		//NOT changes bool if true than false if false then true
+	IS NULL:
+		SELECT * FROM tnm WHERE   name IS NULL
+		//checking if values is null if yes then true else false
+
+	IS NOT NULL
+		SELECT * FROM tnm WHERE   name IS NULL
+		//IS NULL with NOT 
+
+	BETWEEN :
+		SELECT * FROM tnm WHERE   id BETWEEN num1 and num2
+		//return all record between two number its like range
+JOINS:
+	INNER JOIN:
+		
+		SELECT * FROM tnm 
+		INNER JOIN TNm2 ON tm1.id = tm2.id
+		//select only matching data
+	
+	LEFT JOIN :
+ 
+		SELECT * FROM tnm 
+		LEFT JOIN TNm2 ON tm1.id = tm2.id
+		//select all data from left(first) table and  only matching data from right(second)
+
+	RIGHT JOIN :
+ 
+		SELECT * FROM tnm 
+		RIGHT JOIN TNm2 ON tm1.id = tm2.id
+		//select all data from right(second) table and  only matching data from left(first)
+		//opposite of left join
+
+	FULL JOIN:
+
+		SELECT * FROM tnm 
+		FULL JOIN TNm2 ON tm1.id = tm2.idSELECT * FROM tnm 
+		//rfeturn all data

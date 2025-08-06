@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" 
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" 
+        crossorigin="anonymous">
+    </script>
+    <script src="webstorage.js"></script>
+    <style>
+        div[data-some = "some"]{
+            color: red;
+        }
+        body{
+            height: 1000px;
+        }
+    </style>
+
+
+</head>
+<body>
+        <!-- <button  id="btn">clickkeee</button>
+        <p id="text">some p tag</p>
+        <div class="sec">
+
+        <input type="text" name="" id="input">
+        <p id="display"></p>
+        <input type="checkbox" name="" id="check">-->
+
+        <select name="" id="sel">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+        </select> 
+
+        <!-- </div>
+        <div class="c4">lsdk;asl</div>
+        <div class="c4">ldkf;s</div>
+        <div class="c4">sdfsdfs</div>
+        <div class="c4" data-some="some">sdfdf</div>  -->
+
+        
+
+        <div id="div">
+            <p>some p</p>
+            <p>some p</p>
+            <p>some p</p>
+        </div>
+        <div id="data"></div>
+        
+        <script>
+                // $(document).ready(function(){
+        
+                //     $("#btn").click(function(e){
+                //           console.log("Button clicked:", e);
+                        
+                //         $("#text").text("p tag changed").slideToggle(1000);
+                //         $(this).css({"background-color":"red","font-size":"1rem"});
+
+                //         let p = document.createElement("p");
+                //         p.innerHTML = "cocaine"
+                //          $(".sec").append(p)
+                         
+                //     })
+                //     $("#input").on('input',function(){
+                //         console.log($(this).val());
+                        
+                //          $("#display").text($(this).val())
+                //     })
+                //      $("#sel").change(function(){
+
+                //         console.log($(this).val());
+                        
+                //          $("#display").text($(this).val())
+                //     })
+                //     $("#check").change(function(){
+                //          console.log($(this).is(":checked"));
+                //          if($(this).is(":checked")){
+                //             $("#display").text($(this).val())
+                //             // $(".c4").filter(function(i){
+                //             //      $(this).has(':data-some') && $(this).remove()
+                //             // })
+                //             $('.c4[data-some = some]').remove();
+                           
+                //         }else{
+                //              $("#display").text('')
+                //          }
+                //     })
+        
+                // })
+        </script>
+
+        <script>
+            // let child = document.getElementById("div").children;
+            
+            // for(let ch of child){
+            //     console.log(ch.innerHTML = "changed");
+                
+            // }
+
+            let p =document.createElement("p");
+            p.innerHTML = "added"
+            document.getElementById("div").append(p)
+            document.getElementById("div").lastChild.remove();
+            
+
+            
+        </script>
+
+        <!-- <script>
+            $.ajax({
+                type:"GET",
+                url:"ajax.php/?id=1010",
+                success:function (res) { 
+                    console.log(res);
+                    document.getElementById("data").innerHTML = res
+                    
+                 }
+            })
+        </script> -->
+    
+</body>
+
+
+</html>
